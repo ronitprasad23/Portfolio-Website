@@ -27,11 +27,13 @@ const ChatWindow = ({ isOpen, onClose }) => {
         setInputText('');
         setIsLoading(true);
 
-        const botResponseText = await sendMessageToGemini(inputText);
-
-        const botMessage = { id: Date.now() + 1, text: botResponseText, sender: 'bot' };
-        setMessages(prev => [...prev, botMessage]);
-        setIsLoading(false);
+        try {
+            const botResponseText = await sendMessageToGemini(inputText);
+            const botMessage = { id: Date.now() + 1, text: botResponseText, sender: 'bot' };
+            setMessages(prev => [...prev, botMessage]);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     if (!isOpen) return null;

@@ -1,6 +1,10 @@
 import https from 'https';
 
-const API_KEY = "AIzaSyAre2NSptHbKG0bm7WuuHNLuSA3iRQ85Eg";
+const API_KEY = process.env.GEMINI_API_KEY;
+if (!API_KEY) {
+    console.error("Missing GEMINI_API_KEY environment variable.");
+    process.exit(1);
+}
 const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`;
 
 https.get(url, (res) => {
